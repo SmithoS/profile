@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sumiso Logic | IT Engineer Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --iron-navy: #17184b;
+            --amber: #ffbf00; /* 琥珀色 */
+            --soft-gray: #f8fafc;
+        }
+
+        body {
+            background-color: var(--soft-gray);
+            font-family: 'Noto Sans JP', sans-serif;
+            color: var(--iron-navy);
+        }
+
+        .font-mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* セクションタイトル装飾 */
+        .section-title {
+            position: relative;
+            display: inline-block;
+            padding-bottom: 8px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60%;
+            height: 4px;
+            background-color: var(--amber);
+        }
+
+        /* スキルカードのホバー */
+        .skill-card {
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--iron-navy);
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            border-left-color: var(--amber);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        /* 琥珀色のアクセントボタン */
+        .btn-amber {
+            background-color: var(--amber);
+            color: var(--iron-navy);
+            transition: all 0.3s;
+        }
+
+        .btn-amber:hover {
+            filter: brightness(1.1);
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ナビゲーション -->
+    <nav class="bg-[#17184b] text-white py-6 px-8 flex justify-between items-center sticky top-0 z-50">
+        <div class="text-xl font-black tracking-tighter">Smitho <span class="text-[#ffbf00]">LOGIC</span></div>
+        <div class="space-x-8 font-mono text-sm hidden md:flex">
+            <a href="#about" class="hover:text-[#ffbf00] transition">/about</a>
+            <a href="#philosophy" class="hover:text-[#ffbf00] transition">/philosophy</a>
+            <a href="#skills" class="hover:text-[#ffbf00] transition">/skills</a>
+        </div>
+        <a href="../index.html" class="text-xs border border-white/30 px-3 py-1 hover:bg-white hover:text-[#17184b] transition">Portal</a>
+    </nav>
+
+    <!-- ヒーローセクション -->
+    <header id="about" class="bg-[#17184b] text-white py-24 px-8 overflow-hidden relative">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-12">
+            <div class="w-48 h-48 rounded-full border-4 border-[#ffbf00] p-1 bg-white overflow-hidden shrink-0">
+                <!-- アイコン画像をここに配置 -->
+                <svg viewBox="0 0 100 100" class="w-full h-full">
+                    <rect x="20" y="30" width="60" height="40" fill="#17184b" />
+                    <text x="45" y="55" font-family="Arial" font-size="14" font-weight="bold" fill="#ffbf00">!</text>
+                    <circle cx="50" cy="75" r="10" fill="#aaf0d1" />
+                </svg>
+            </div>
+            <div class="text-center md:text-left">
+                <p class="font-mono text-[#ffbf00] mb-2">System.out.println("Hello, World!");</p>
+                <h1 class="text-5xl md:text-7xl font-black mb-6">スミソ</h1>
+                <p class="text-xl text-gray-300 max-w-2xl leading-relaxed">
+                    気が付けばなんでもやっているITエンジニア。<br>
+                    「うっかりと怠惰を仕組み（Logic）で解決する」をモットーに、
+                    堅牢で効率的なシステムを構築します。
+                </p>
+            </div>
+        </div>
+        <!-- 装飾的な背景テキスト -->
+        <div class="absolute -bottom-10 -right-10 text-white/5 text-9xl font-black select-none pointer-events-none">LOGIC</div>
+    </header>
+
+    <!-- 開発哲学セクション -->
+    <section id="philosophy" class="py-20 px-8 max-w-6xl mx-auto">
+        <h2 class="text-3xl font-black mb-12 section-title">Philosophy</h2>
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+            <div class="bg-white p-8 rounded-xl shadow-sm border-t-4 border-[#ffbf00]">
+                <h3 class="text-2xl font-bold mb-4">うっかりと怠惰を仕組みで解決する</h3>
+                <p class="text-gray-600 leading-relaxed mb-6">
+                    人間は絶対ミスをする怠惰な生き物です。そのミスを二度と起こさない、そして楽に行える「仕組み（Logic）」を整えることがエンジニアの役割だと考えています。
+                </p>
+                <ul class="space-y-3 font-mono text-sm">
+                    <li class="flex items-center gap-2"><span class="text-[#ffbf00]">▶</span> Manual Process -> Automation</li>
+                    <li class="flex items-center gap-2"><span class="text-[#ffbf00]">▶</span> Implicit Knowledge -> IaC</li>
+                    <li class="flex items-center gap-2"><span class="text-[#ffbf00]">▶</span> Human Error -> Guardrails</li>
+                </ul>
+            </div>
+            <div class="space-y-6">
+                <p class="text-lg">
+                    AWSのマネージドサービスを組み合わせ、コストを意識して実装します。
+                    
+                </p>
+                <div class="flex gap-4">
+                    <div class="bg-[#17184b] text-white p-4 rounded text-center flex-1">
+                        <div class="text-2xl font-bold">AWS</div>
+                        <div class="text-xs opacity-60">Infra</div>
+                    </div>
+                    <div class="bg-[#17184b] text-white p-4 rounded text-center flex-1">
+                        <div class="text-2xl font-bold">Python</div>
+                        <div class="text-xs opacity-60">Logic</div>
+                    </div>
+                    <div class="bg-[#17184b] text-white p-4 rounded text-center flex-1">
+                        <div class="text-2xl font-bold">IaC</div>
+                        <div class="text-xs opacity-60">Control</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- スキルセクション -->
+    <section id="skills" class="py-20 px-8 bg-slate-100">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl font-black mb-12 section-title">Tech Stack</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Skill 1 -->
+                <div class="skill-card bg-white p-6 rounded-lg shadow-sm">
+                    <h3 class="font-bold text-xl mb-4 flex items-center gap-2">
+                        <span class="text-blue-600">●</span> Infrastructure
+                    </h3>
+                    <ul class="space-y-2 text-gray-600 font-mono text-sm">
+                        <li>AWS (EC2, Lambda, S3, RDS, ECS)</li>
+                        <li>AWS CDK</li>
+                        <li>Docker / Container</li>
+                    </ul>
+                </div>
+                <!-- Skill 2 -->
+                <div class="skill-card bg-white p-6 rounded-lg shadow-sm">
+                    <h3 class="font-bold text-xl mb-4 flex items-center gap-2">
+                        <span class="text-yellow-500">●</span> Languages
+                    </h3>
+                    <ul class="space-y-2 text-gray-600 font-mono text-sm">
+                        <li>Python</li>
+                        <li>TypeScript</li>
+                        <li>Java / C# / PHP</li>
+                        <li>SQL / etc...</li>
+                    </ul>
+                </div>
+                <!-- Skill 3 -->
+                <div class="skill-card bg-white p-6 rounded-lg shadow-sm">
+                    <h3 class="font-bold text-xl mb-4 flex items-center gap-2">
+                        <span class="text-green-600">●</span> Others
+                    </h3>
+                    <ul class="space-y-2 text-gray-600 font-mono text-sm">
+                        <li>応用情報技術者</li>
+                        <li>AWS-SAA-C03</li>
+                        <li>AWS-DVA-C02</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 職歴セクション (簡略版) -->
+<!--
+    <section id="experience" class="py-20 px-8 max-w-6xl mx-auto">
+        <h2 class="text-3xl font-black mb-12 section-title">Experience</h2>
+        <div class="space-y-8">
+            <div class="relative pl-8 border-l-2 border-slate-200">
+                <div class="absolute w-4 h-4 bg-[#ffbf00] rounded-full -left-[9px] top-1"></div>
+                <div class="mb-1 text-sm font-mono text-gray-500">2012 - Present</div>
+                <h3 class="text-xl font-bold">IT Engineer</h3>
+                <p class="text-gray-600 mt-2">ITエンジニア。さすがに職業の履歴を書くほど本気のページでないので省略</p>
+            </div>
+        </div>
+    </section>
+-->
+
+    <!-- フッター & 他ページへの導線 -->
+    <footer class="bg-[#17184b] text-white py-20 px-8 text-center">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-3xl font-black mb-8">Want to see my "Passion"?</h2>
+            <p class="text-gray-400 mb-10">
+                技術的な側面だけでなく、趣味の側面について
+            </p>
+            <div class="flex flex-col md:flex-row justify-center gap-4">
+                <a href="../passion/" class="btn-amber px-10 py-4 rounded-full font-bold">View Passion Side</a>
+                <a href="https://github.com/SmithoS" class="border border-white/30 hover:bg-white/10 px-10 py-4 rounded-full font-bold transition">GitHub Profile</a>
+            </div>
+            <div class="mt-20 pt-8 border-t border-white/10 text-sm text-gray-500 font-mono">
+                &copy; 2026 SMITHO. Built with Navy Blue and Amber.
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

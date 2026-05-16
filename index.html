@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sumiso Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=JetBrains+Mono:wght@700&family=Noto+Sans+JP:wght@900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --name-color: #17184b;
+            --logic-color: #17184b;
+            --passion-color: #fdfbf0;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: 'Noto Sans JP', sans-serif;
+            overflow: hidden;
+        }
+
+        /* 左右分割レイアウト */
+        .split-container {
+            display: flex;
+            height: 100vh;
+            width: 100vw;
+            position: relative;
+        }
+
+        .side {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: width 0.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* ITエンジニアサイド (Logic) */
+        .logic-side {
+            background-color: var(--logic-color);
+            color: var(--passion-color);
+        }
+
+        /* 趣味ファンサイド (Passion) */
+        .passion-side {
+            background-color: var(--passion-color);
+            color: var(--logic-color);
+        }
+
+        /* 中央の名前エリア */
+        .center-name {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+            background-color: white;
+            padding: 20px 40px;
+            border: 4px solid var(--name-color);
+            text-align: center;
+            pointer-events: none;
+        }
+
+        .center-name h1 {
+            margin: auto;
+            font-size: 3rem;
+            font-weight: 900;
+            letter-spacing: 0.1em;
+            color: var(--name-color);
+            writing-mode: vertical-rl;
+        }
+
+        .center-name p {
+            margin: 0;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            color: #64748b;
+        }
+
+        /* コンテンツ要素 */
+        .content {
+            text-align: center;
+            z-index: 5;
+        }
+
+        .label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            opacity: 0.8;
+        }
+
+        .title {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 2rem;
+            line-height: 1.1;
+        }
+
+        /* アイコン的な装飾 */
+        .side-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .side-icon  > svg {
+            margin: auto;
+        }
+        .logic-side .side-icon  path {
+            fill: var(--passion-color);
+        }
+        .passion-side .side-icon  path {
+            fill: var(--logic-color);
+        }
+
+        /* 各サイドのホバー演出（動きを抑えつつ視覚的に強調） */
+        .side::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .side:hover::after {
+            opacity: 1;
+        }
+
+        .passion-side:hover::after {
+            background: rgba(0, 0, 0, 0.05);
+        }
+
+        @media (max-width: 768px) {
+            .split-container {
+                flex-direction: column;
+            }
+            .title {
+                font-size: 2rem;
+            }
+            .center-name h1 {
+                font-size: 1.5rem;
+                writing-mode: horizontal-tb;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="split-container">
+        <!-- 中央の名前プレート -->
+        <div class="center-name">
+            <p>PORTFOLIO OF</p>
+            <h1>スミソ</h1>
+        </div>
+        <!-- ITエンジニア: Logic -->
+        <a href="./logic/" class="side logic-side">
+            <div class="content">
+                <div class="side-icon"><svg width="100" height="100" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><!--!Font Awesome Free v7.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path d="M64 160C64 124.7 92.7 96 128 96L512 96C547.3 96 576 124.7 576 160L576 400L512 400L512 160L128 160L128 400L64 400L64 160zM0 467.2C0 456.6 8.6 448 19.2 448L620.8 448C631.4 448 640 456.6 640 467.2C640 509.6 605.6 544 563.2 544L76.8 544C34.4 544 0 509.6 0 467.2zM281 273L250 304L281 335C290.4 344.4 290.4 359.6 281 368.9C271.6 378.2 256.4 378.3 247.1 368.9L199.1 320.9C189.7 311.5 189.7 296.3 199.1 287L247.1 239C256.5 229.6 271.7 229.6 281 239C290.3 248.4 290.4 263.6 281 272.9zM393 239L441 287C450.4 296.4 450.4 311.6 441 320.9L393 368.9C383.6 378.3 368.4 378.3 359.1 368.9C349.8 359.5 349.7 344.3 359.1 335L390.1 304L359.1 273C349.7 263.6 349.7 248.4 359.1 239.1C368.5 229.8 383.7 229.7 393 239.1z"/></svg></div>
+                <div class="label">FOR WORK</div>
+                <div class="title">IT<br>ENGINEER</div>
+                <div class="text-sm opacity-60 font-mono">Logic & Infrastructure</div>
+            </div>
+        </a>
+        <!-- 趣味: Passion -->
+        <a href="./passion/" class="side passion-side">
+            <div class="content">
+                <div class="side-icon"><svg width="90" height="90" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><!--!Font Awesome Free v7.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path d="M416 64C457 64 496.3 80.3 525.2 109.2L530.7 114.7C559.7 143.7 576 183 576 223.9C576 248 570.3 271.5 559.8 292.7C557.9 296.4 554.5 299.2 550.5 300.4L438.5 334C434.6 335.2 432 338.7 432 342.8C432 347.9 436.1 352 441.2 352L473.4 352C487.7 352 494.8 369.2 484.7 379.3L462.3 401.7C460.4 403.6 458.1 404.9 455.6 405.7L374.6 430C370.7 431.2 368.1 434.7 368.1 438.8C368.1 443.9 372.2 448 377.3 448C390.5 448 396.2 463.7 385.1 470.9C344 497.5 295.8 512 246.1 512L160.1 512L112.1 560C103.3 568.8 88.9 568.8 80.1 560C71.3 551.2 71.3 536.8 80.1 528L320 288C328.8 279.2 328.8 264.8 320 256C311.2 247.2 296.8 247.2 288 256L143.5 400.5C137.8 406.2 128 402.2 128 394.1C128 326.2 155 261.1 203 213.1L306.8 109.2C335.7 80.3 375 64 416 64z"/></svg></div>
+                <div class="label">FOR HOBBY</div>
+                <div class="title">LOVE LIVE!<br>FAN</div>
+                <div class="text-sm opacity-60 font-mono">Passion & School Idol</div>
+            </div>
+        </a>
+    </div>
+</body>
+</html>
